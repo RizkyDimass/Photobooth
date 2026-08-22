@@ -110,8 +110,8 @@ export function useCamera() {
     });
   }, [stopCamera]);
 
-  // Capture current video frame to PNG Data URL
-  const captureFrame = useCallback((): string | null => {
+  // Capture current video frame to PNG Data URL (with optional horizontal mirror flipping)
+  const captureFrame = useCallback((isMirrored: boolean = true): string | null => {
     if (state.isDemoMode) {
       // Create cute animated selfie simulation for demo fallback
       const demoCanvas = document.createElement('canvas');
@@ -135,7 +135,7 @@ export function useCamera() {
       ctx.fillStyle = '#542B38';
       ctx.font = '28px "Cormorant Garamond", serif';
       ctx.textAlign = 'center';
-      ctx.fillText('PETITE PHOTO 🎀 DEMO POSE', 320, 200);
+      ctx.fillText('MI BOOTH 🎀 DEMO POSE', 320, 200);
 
       const icons = ['✨ 🎀 ♡ ✨', '🌸 📸 🌸', '🎀 💖 🎀'];
       ctx.font = '42px sans-serif';
@@ -158,10 +158,15 @@ export function useCamera() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
 
-    // Flip horizontally to mirror selfie camera capture
-    ctx.translate(canvas.width, 0);
-    ctx.scale(-1, 1);
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    if (isMirrored) {
+      // Flip horizontally to mirror selfie camera capture
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    } else {
+      // Standard non-mirrored video capture
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    }
 
     return canvas.toDataURL('image/png');
   }, [state.isDemoMode, state.isStreaming]);

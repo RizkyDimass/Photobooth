@@ -11,6 +11,7 @@ interface CameraPreviewProps {
   selectedFrame: Frame | null;
   photos: (string | null)[];
   activeSlotIndex: number; // 0, 1, or 2
+  isMirrored?: boolean;
   onStartCamera: () => void;
   onEnableDemoMode: () => void;
   isCapturing?: boolean;
@@ -30,11 +31,11 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
   selectedFrame,
   photos,
   activeSlotIndex,
+  isMirrored = true,
   onStartCamera,
   onEnableDemoMode,
   isCapturing = false,
 }) => {
-  // Ensure valid slot index
   const safeActiveIndex = Math.max(0, Math.min(2, activeSlotIndex));
 
   return (
@@ -85,7 +86,7 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
       })}
 
       {/* 2. SINGLE PERMANENT VIDEO ELEMENT positioned over activeSlotIndex */}
-      {/* (Never unmounted so webcam stream srcObject is 100% persistent across all 3 photo captures & retakes) */}
+      {/* Dynamic Mirror Class: scale-x-[-1] for Mirror ON, scale-x-1 for Mirror OFF */}
       <div
         className={`absolute rounded-lg overflow-hidden border-2 border-[#542B38] shadow-md z-10 transition-all duration-300 ${
           cameraState.isStreaming && !cameraState.isDemoMode ? 'block' : 'hidden'
@@ -97,7 +98,9 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
           autoPlay
           playsInline
           muted
-          className="w-full h-full object-cover scale-x-[-1]"
+          className={`w-full h-full object-cover transition-transform duration-300 ${
+            isMirrored ? 'scale-x-[-1]' : 'scale-x-1'
+          }`}
         />
         <div className="absolute top-1 left-1 bg-[#542B38] text-[#FFF9F5] px-1.5 py-0.5 rounded-full text-[8px] font-sans font-bold tracking-wider uppercase shadow-xs pointer-events-none">
           SNAP 0{safeActiveIndex + 1}

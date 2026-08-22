@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { Camera, Clock, ChevronUp, Sparkles } from 'lucide-react';
+import { Camera, Clock, ChevronUp, Sparkles, FlipHorizontal } from 'lucide-react';
 import { BowDecoration } from '../common/BowDecoration';
 
 interface CameraControlsProps {
   currentStep: number; // 0, 1, 2
   timer: 3 | 5 | 10;
   isAutoMode: boolean;
+  isMirrored: boolean;
   onSelectTimer: (t: 3 | 5 | 10) => void;
   onToggleAutoMode: (auto: boolean) => void;
+  onToggleMirror: () => void;
   onStartCapture: () => void;
   isCountingDown: boolean;
   disabled?: boolean;
@@ -18,8 +20,10 @@ export const CameraControls: React.FC<CameraControlsProps> = ({
   currentStep,
   timer,
   isAutoMode,
+  isMirrored,
   onSelectTimer,
   onToggleAutoMode,
+  onToggleMirror,
   onStartCapture,
   isCountingDown,
   disabled = false,
@@ -31,7 +35,7 @@ export const CameraControls: React.FC<CameraControlsProps> = ({
   return (
     <div className="w-full max-w-md mx-auto bg-[#FFFFFF] rounded-3xl p-4 sm:p-5 border border-[#F4C7D7] shadow-coquette space-y-3.5">
       
-      {/* Mode Toggle: Manual vs Auto Photo */}
+      {/* Mode Toggle: Manual vs Auto Photo & Mirror Toggle */}
       <div className="flex items-center justify-between text-xs font-sans border-b border-[#F4C7D7]/40 pb-3">
         <div className="flex items-center gap-1.5 text-[#542B38] font-semibold">
           <BowDecoration size={14} color="#542B38" />
@@ -46,32 +50,50 @@ export const CameraControls: React.FC<CameraControlsProps> = ({
           </span>
         </div>
 
-        {/* Manual / Auto Toggle Switch */}
-        <div className="flex items-center bg-[#FFF9F5] p-1 rounded-full border border-[#F4C7D7]">
+        <div className="flex items-center gap-2">
+          {/* Mirror Mode Toggle Button */}
           <button
             type="button"
-            onClick={() => onToggleAutoMode(false)}
+            onClick={onToggleMirror}
             disabled={disabled || isCountingDown}
-            className={`px-3 py-1 rounded-full text-[10px] font-sans font-semibold transition-all ${
-              !isAutoMode
-                ? 'bg-[#542B38] text-[#FFF9F5] shadow-xs'
-                : 'text-[#542B38]/70 hover:text-[#542B38]'
+            className={`px-2.5 py-1 rounded-full text-[10px] font-sans font-semibold transition-all flex items-center gap-1 border ${
+              isMirrored
+                ? 'bg-[#FBE8EF] text-[#542B38] border-[#F4C7D7] shadow-xs'
+                : 'bg-[#FFF9F5] text-[#542B38]/70 border-[#F4C7D7] hover:text-[#542B38]'
             }`}
+            title="Toggle Mirror Camera View"
           >
-            Manual 📸
+            <FlipHorizontal size={12} className="text-[#B96F83]" />
+            <span>{isMirrored ? '🪞 Mirror: ON' : '📷 Mirror: OFF'}</span>
           </button>
-          <button
-            type="button"
-            onClick={() => onToggleAutoMode(true)}
-            disabled={disabled || isCountingDown}
-            className={`px-3 py-1 rounded-full text-[10px] font-sans font-semibold transition-all ${
-              isAutoMode
-                ? 'bg-[#542B38] text-[#FFF9F5] shadow-xs'
-                : 'text-[#542B38]/70 hover:text-[#542B38]'
-            }`}
-          >
-            Auto 🎀
-          </button>
+
+          {/* Manual / Auto Toggle Switch */}
+          <div className="flex items-center bg-[#FFF9F5] p-1 rounded-full border border-[#F4C7D7]">
+            <button
+              type="button"
+              onClick={() => onToggleAutoMode(false)}
+              disabled={disabled || isCountingDown}
+              className={`px-2.5 py-1 rounded-full text-[10px] font-sans font-semibold transition-all ${
+                !isAutoMode
+                  ? 'bg-[#542B38] text-[#FFF9F5] shadow-xs'
+                  : 'text-[#542B38]/70 hover:text-[#542B38]'
+              }`}
+            >
+              Manual
+            </button>
+            <button
+              type="button"
+              onClick={() => onToggleAutoMode(true)}
+              disabled={disabled || isCountingDown}
+              className={`px-2.5 py-1 rounded-full text-[10px] font-sans font-semibold transition-all ${
+                isAutoMode
+                  ? 'bg-[#542B38] text-[#FFF9F5] shadow-xs'
+                  : 'text-[#542B38]/70 hover:text-[#542B38]'
+              }`}
+            >
+              Auto 🎀
+            </button>
+          </div>
         </div>
       </div>
 

@@ -27,6 +27,7 @@ export const CameraPage: React.FC = () => {
   const [countdown, setCountdown] = useState<number | null>(null);
   const [isCapturingFlash, setIsCapturingFlash] = useState(false);
   const [isAutoMode, setIsAutoMode] = useState(true);
+  const [isMirrored, setIsMirrored] = useState(true); // Default to Mirror ON for natural selfie camera view
   const [autoNotice, setAutoNotice] = useState<string | null>(null);
 
   const activeSlotIndexRef = useRef(0);
@@ -54,9 +55,9 @@ export const CameraPage: React.FC = () => {
           clearInterval(interval);
           setCountdown(null);
 
-          // Flash & Capture
+          // Flash & Capture passing current isMirrored state
           setIsCapturingFlash(true);
-          const photoData = captureFrame();
+          const photoData = captureFrame(isMirrored);
 
           setTimeout(() => {
             setIsCapturingFlash(false);
@@ -124,6 +125,7 @@ export const CameraPage: React.FC = () => {
               selectedFrame={session.selectedFrame}
               photos={session.photos}
               activeSlotIndex={activeSlotIndex}
+              isMirrored={isMirrored}
               onStartCamera={startCamera}
               onEnableDemoMode={enableDemoMode}
               isCapturing={isCapturingFlash}
@@ -153,13 +155,15 @@ export const CameraPage: React.FC = () => {
               )}
             </div>
 
-            {/* Shutter & Mode Controls */}
+            {/* Shutter, Mirror & Mode Controls */}
             <CameraControls
               currentStep={activeSlotIndex}
               timer={session.timer}
               isAutoMode={isAutoMode}
+              isMirrored={isMirrored}
               onSelectTimer={setTimer}
               onToggleAutoMode={setIsAutoMode}
+              onToggleMirror={() => setIsMirrored((prev) => !prev)}
               onStartCapture={handleStartCaptureSequence}
               isCountingDown={countdown !== null || Boolean(autoNotice)}
               disabled={!cameraState.isStreaming}
