@@ -12,6 +12,7 @@ import { DownloadPage } from './pages/DownloadPage';
 
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
+import { AdminGalleryPage } from './pages/admin/AdminGalleryPage';
 import { AdminFramesPage } from './pages/admin/AdminFramesPage';
 import { AdminFrameFormPage } from './pages/admin/AdminFrameFormPage';
 
@@ -47,6 +48,14 @@ export const App: React.FC = () => {
                 element={
                   <ProtectedAdminRoute>
                     <AdminDashboardPage />
+                  </ProtectedAdminRoute>
+                }
+              />
+              <Route
+                path="/admin/gallery"
+                element={
+                  <ProtectedAdminRoute>
+                    <AdminGalleryPage />
                   </ProtectedAdminRoute>
                 }
               />

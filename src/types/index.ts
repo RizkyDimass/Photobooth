@@ -74,3 +74,15 @@ export interface AdminStats {
   totalPhotos: number;
   totalGifs: number;
 }
+
+export interface PhotoboothSessionRecord {
+  id: string;
+  createdAt: string;
+  frameId: string;
+  frameName: string;
+  photos: (string | null)[];
+  photoStripUrl: string | null;
+  videoUrl?: string | null;
+  filter: FilterId;
+  customBgColor?: string;
+}

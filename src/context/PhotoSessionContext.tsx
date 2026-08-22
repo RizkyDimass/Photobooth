@@ -3,6 +3,7 @@ import type { Frame, FilterId, GifSettings, PhotoSession } from '../types';
 import { INITIAL_FRAMES } from '../data/sampleFrames';
 import { renderFinalPhotoStrip } from '../services/photoStripExporter';
 import { generatePhotoGif } from '../services/gifService';
+import { saveSessionRecord } from '../services/sessionHistoryService';
 
 interface PhotoSessionContextType {
   session: PhotoSession;
@@ -126,6 +127,18 @@ export const PhotoSessionProvider: React.FC<{ children: React.ReactNode }> = ({ 
         session.originalPhotos.filter((p): p is string => Boolean(p)),
         session.gifSettings
       );
+
+      // Auto save completed photobooth session to admin gallery history
+      saveSessionRecord({
+        id: `session-${Date.now()}`,
+        createdAt: new Date().toISOString(),
+        frameId: session.selectedFrame?.id || 'default',
+        frameName: session.selectedFrame?.name || 'MI BOOTH Studio',
+        photos: session.originalPhotos,
+        photoStripUrl,
+        filter: session.filter,
+        customBgColor: session.customBgColor,
+      });
 
       setSession((prev) => ({
         ...prev,

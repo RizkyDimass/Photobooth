@@ -2,9 +2,13 @@ import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAdminAuth } from '../../context/AdminAuthContext';
 import { BowDecoration } from '../common/BowDecoration';
-import { LayoutDashboard, Image as ImageIcon, ExternalLink, LogOut } from 'lucide-react';
+import { LayoutDashboard, Image as ImageIcon, Camera, ExternalLink, LogOut } from 'lucide-react';
 
-export const AdminSidebar: React.FC = () => {
+interface AdminSidebarProps {
+  activeTab?: 'dashboard' | 'frames' | 'gallery';
+}
+
+export const AdminSidebar: React.FC<AdminSidebarProps> = ({ activeTab }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const { logout } = useAdminAuth();
@@ -14,7 +18,10 @@ export const AdminSidebar: React.FC = () => {
     navigate('/admin/login');
   };
 
-  const isActive = (path: string) => location.pathname === path;
+  const isTabActive = (tabKey: string, path: string) => {
+    if (activeTab) return activeTab === tabKey;
+    return location.pathname === path;
+  };
 
   return (
     <aside className="w-64 bg-[#FFF9F5] border-r border-[#F4C7D7] min-h-screen p-6 flex flex-col justify-between shrink-0">
@@ -40,7 +47,7 @@ export const AdminSidebar: React.FC = () => {
           <Link
             to="/admin"
             className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl text-xs font-medium transition-all ${
-              isActive('/admin')
+              isTabActive('dashboard', '/admin')
                 ? 'bg-[#542B38] text-[#FFF9F5] shadow-sm font-semibold'
                 : 'text-[#542B38] hover:bg-[#FBE8EF]'
             }`}
@@ -50,9 +57,21 @@ export const AdminSidebar: React.FC = () => {
           </Link>
 
           <Link
+            to="/admin/gallery"
+            className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl text-xs font-medium transition-all ${
+              isTabActive('gallery', '/admin/gallery')
+                ? 'bg-[#542B38] text-[#FFF9F5] shadow-sm font-semibold'
+                : 'text-[#542B38] hover:bg-[#FBE8EF]'
+            }`}
+          >
+            <Camera size={16} />
+            <span>Photo Gallery 📸</span>
+          </Link>
+
+          <Link
             to="/admin/frames"
             className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl text-xs font-medium transition-all ${
-              isActive('/admin/frames') || location.pathname.startsWith('/admin/frames/')
+              isTabActive('frames', '/admin/frames') || location.pathname.startsWith('/admin/frames/')
                 ? 'bg-[#542B38] text-[#FFF9F5] shadow-sm font-semibold'
                 : 'text-[#542B38] hover:bg-[#FBE8EF]'
             }`}
