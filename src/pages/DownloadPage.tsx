@@ -85,23 +85,37 @@ export const DownloadPage: React.FC = () => {
     let gifToDownload = session.finalGif;
 
     if (!gifToDownload && validPhotos.length > 0) {
-      setToastMessage('Generating GIF file... 🎀');
+      setToastMessage('Generating 15s Video file... 🎀');
       gifToDownload = await generatePhotoGif(validPhotos, session.gifSettings);
     }
 
     if (!gifToDownload) {
-      setToastMessage('Could not generate GIF, please try again 🎀');
+      setToastMessage('Could not generate video, please try again 🎀');
       return;
     }
 
     const link = document.createElement('a');
     link.href = gifToDownload;
-    link.download = `mi-booth-${todayStr}.gif`;
+    link.download = `mi-booth-video-${todayStr}.mp4`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
 
-    setToastMessage('Animated GIF downloaded successfully 🎀');
+    setToastMessage('Animated 15s Video downloaded successfully 🎀');
+  };
+
+  const handleDownloadSinglePhoto = (index: number) => {
+    const photoSrc = session.photos[index] || session.originalPhotos[index];
+    if (!photoSrc) return;
+
+    const link = document.createElement('a');
+    link.href = photoSrc;
+    link.download = `mi-booth-pose-0${index + 1}-${todayStr}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setToastMessage(`Pose 0${index + 1} saved without frame 🎀`);
   };
 
   const handleStartNewSession = () => {
@@ -113,7 +127,7 @@ export const DownloadPage: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-[#FFF9F5] text-[#542B38]">
       <Header />
 
-      <main className="flex-1 py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full space-y-10">
+      <main className="flex-1 py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full space-y-12">
         
         {/* Hero Section */}
         <div className="text-center space-y-2 max-w-xl mx-auto">
@@ -125,11 +139,11 @@ export const DownloadPage: React.FC = () => {
             Your little memory is ready ♡
           </h1>
           <p className="text-sm font-sans text-[#542B38]/80">
-            Save it, send it, post it, keep it.
+            Save your photo strip, 15-second video, or raw photos one by one!
           </p>
         </div>
 
-        {/* 2-Card Row: Photo Strip & GIF */}
+        {/* Section 1: 2-Card Row for Photo Strip & 15s Video */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
           
           {/* Card 1: Photo Strip PNG */}
@@ -140,7 +154,7 @@ export const DownloadPage: React.FC = () => {
                 Printed Photo Strip
               </span>
               <h3 className="font-serif text-2xl font-bold text-[#542B38]">
-                High-Res PNG
+                High-Res PNG Strip
               </h3>
             </div>
 
@@ -162,7 +176,7 @@ export const DownloadPage: React.FC = () => {
               className="w-full py-3.5 px-6 rounded-full bg-[#F4C7D7] hover:bg-[#D99AAA] text-[#542B38] font-serif font-bold text-sm tracking-wider uppercase transition-all shadow-md flex items-center justify-center gap-2 border border-[#D99AAA]/50 disabled:opacity-50"
             >
               <Download size={18} />
-              <span>DOWNLOAD PHOTO</span>
+              <span>DOWNLOAD PHOTO STRIP</span>
             </button>
 
           </div>
@@ -216,6 +230,57 @@ export const DownloadPage: React.FC = () => {
 
           </div>
 
+        </div>
+
+        {/* Section 2: Download Individual Raw Photos Without Frame */}
+        <div className="max-w-4xl mx-auto space-y-5 pt-6 border-t border-[#F4C7D7]/40">
+          <div className="text-center space-y-1">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FBE8EF] border border-[#F4C7D7] text-[#B96F83] text-[11px] font-sans font-semibold tracking-wider uppercase">
+              <BowDecoration size={12} color="#542B38" />
+              <span>RAW SINGLE PHOTOS</span>
+            </div>
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#542B38]">
+              Download Photos Without Frame 📸
+            </h3>
+            <p className="text-xs font-sans text-[#B96F83]">
+              Save your individual original photo captures directly to your device.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            {session.photos.map((src, idx) => (
+              <div
+                key={idx}
+                className="bg-[#FFFFFF] rounded-2xl p-4 border border-[#F4C7D7] shadow-coquette flex flex-col items-center space-y-3 text-center"
+              >
+                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#FFF9F5] border border-[#F4C7D7]/60 shadow-inner">
+                  {src ? (
+                    <img
+                      src={src}
+                      alt={`Single Photo ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-xs text-[#B96F83]">
+                      Pose #{idx + 1}
+                    </div>
+                  )}
+                  <div className="absolute top-2 left-2 bg-[#542B38] text-[#FFF9F5] px-2 py-0.5 rounded-full text-[9px] font-sans font-bold">
+                    POSE 0{idx + 1}
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => handleDownloadSinglePhoto(idx)}
+                  disabled={!src}
+                  className="w-full py-2.5 px-3 rounded-full bg-[#FBE8EF] hover:bg-[#F4C7D7] text-[#542B38] font-sans font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 border border-[#F4C7D7] disabled:opacity-50"
+                >
+                  <Download size={14} className="text-[#B96F83]" />
+                  <span>SAVE POSE 0{idx + 1} 📸</span>
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Secondary Action: Start New Session */}
