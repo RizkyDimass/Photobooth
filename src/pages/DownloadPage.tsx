@@ -73,7 +73,7 @@ export const DownloadPage: React.FC = () => {
     if (!session.finalPhotoStrip) return;
     const link = document.createElement('a');
     link.href = session.finalPhotoStrip;
-    link.download = `petite-photo-${todayStr}.png`;
+    link.download = `mi-booth-${todayStr}.png`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -96,7 +96,7 @@ export const DownloadPage: React.FC = () => {
 
     const link = document.createElement('a');
     link.href = gifToDownload;
-    link.download = `petite-photo-${todayStr}.gif`;
+    link.download = `mi-booth-${todayStr}.gif`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -228,7 +228,7 @@ export const DownloadPage: React.FC = () => {
             <span>TAKE ANOTHER (ONE MORE? 🎀)</span>
           </button>
           <p className="text-xs font-sans text-[#B96F83]">
-            Thank you for creating little memories with PETITE PHOTO ♡
+            Thank you for creating cute memories with MI BOOTH ♡
           </p>
         </div>
 

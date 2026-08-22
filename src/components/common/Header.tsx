@@ -24,13 +24,13 @@ export const Header: React.FC = () => {
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-2xl font-bold tracking-widest text-[#542B38] flex items-center gap-1.5">
-                PETITE PHOTO
+                MI BOOTH
                 <span className="text-xs font-sans font-normal px-2 py-0.5 rounded-full bg-[#FBE8EF] text-[#B96F83] border border-[#F4C7D7]">
-                  studio
+                  studio 🎀
                 </span>
               </span>
               <span className="text-[10px] font-sans tracking-widest uppercase text-[#B96F83] -mt-1">
-                A Little Photo Moment ♡
+                Cute Photo Moments ♡
               </span>
             </div>
           </Link>

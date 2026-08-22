@@ -27,7 +27,7 @@ export const AdminSidebar: React.FC = () => {
           </div>
           <div>
             <h2 className="font-serif text-lg font-bold tracking-widest text-[#542B38]">
-              PETITE PHOTO
+              MI BOOTH
             </h2>
             <span className="text-[10px] font-sans text-[#B96F83] uppercase tracking-wider block -mt-1">
               Studio Admin

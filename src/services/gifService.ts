@@ -2,6 +2,18 @@ import type { GifSettings } from '../types';
 import { SimpleGifEncoder } from '../utils/gifEncoder';
 
 /**
+ * Helper to convert Blob to Base64 Data URL for 100% reliable download & preview
+ */
+function blobToDataURL(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result as string);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+/**
  * Generate animated GIF from array of 3 photo Data URLs
  */
 export async function generatePhotoGif(
@@ -22,9 +34,9 @@ export async function generatePhotoGif(
     };
     const delayMs = speedMap[settings.speed] || 400;
 
-    // Fast GIF canvas size: 240 x 180 px for instant LZW encoding (<100ms)
-    const targetW = 240;
-    const targetH = 180;
+    // Crisp high quality resolution for GIF (320 x 240 px)
+    const targetW = 320;
+    const targetH = 240;
 
     const canvas = document.createElement('canvas');
     canvas.width = targetW;
@@ -52,7 +64,7 @@ export async function generatePhotoGif(
       )
     );
 
-    // Loop sequence: 1 -> 2 -> 3 -> 2 -> 1
+    // Smooth loop sequence: 1 -> 2 -> 3 -> 2
     const sequence = [...loadedImages];
     if (sequence.length === 3) {
       sequence.push(loadedImages[1]);
@@ -78,24 +90,26 @@ export async function generatePhotoGif(
         drawX = (targetW - drawW) / 2;
       } else {
         drawH = targetW / imgRatio;
+        drawH = targetH;
         drawY = (targetH - drawH) / 2;
       }
 
       ctx.drawImage(img, drawX, drawY, drawW, drawH);
 
-      // Subtle PETITE PHOTO stamp in corner of GIF
-      ctx.font = '10px "Cormorant Garamond", serif';
-      ctx.fillStyle = 'rgba(84, 43, 56, 0.7)';
-      ctx.fillText('PETITE PHOTO 🎀', 8, targetH - 8);
+      // Cute MI BOOTH 🎀 watermark stamp in bottom corner
+      ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = 'rgba(84, 43, 56, 0.8)';
+      ctx.fillText('MI BOOTH 🎀', 12, targetH - 12);
 
       const imageData = ctx.getImageData(0, 0, targetW, targetH);
       encoder.addFrame(imageData, delayMs);
     }
 
     const gifBlob = encoder.render();
-    return URL.createObjectURL(gifBlob);
+    const dataUrl = await blobToDataURL(gifBlob);
+    return dataUrl;
   } catch (err) {
-    console.error('GIF generation fallback error:', err);
+    console.error('GIF generation error:', err);
     return validPhotos[0] || '';
   }
 }

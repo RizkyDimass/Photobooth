@@ -146,7 +146,7 @@ export const GifControls: React.FC<GifControlsProps> = ({
               )}
               {/* Badge overlay on GIF preview */}
               <div className="absolute bottom-2 left-2 bg-[#542B38]/80 backdrop-blur-xs text-[#FFF9F5] px-2.5 py-1 rounded-full text-[10px] font-serif tracking-wider flex items-center gap-1 shadow-xs">
-                <span>PETITE PHOTO 🎀</span>
+                <span>MI BOOTH 🎀</span>
                 <span className="text-[9px] opacity-75">• Frame 0{activeFrameIdx + 1}</span>
               </div>
             </div>

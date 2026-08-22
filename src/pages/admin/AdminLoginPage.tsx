@@ -32,11 +32,11 @@ export const AdminLoginPage: React.FC = () => {
           <div className="w-12 h-12 mx-auto rounded-full bg-[#FBE8EF] border border-[#F4C7D7] flex items-center justify-center">
             <BowDecoration size={24} color="#542B38" />
           </div>
-          <h1 className="font-serif text-3xl font-bold text-[#542B38]">
-            Welcome Back
-          </h1>
+          <h2 className="font-serif text-3xl font-bold text-[#542B38]">
+            MI BOOTH Admin 🎀
+          </h2>
           <p className="text-xs font-sans text-[#B96F83]">
-            PETITE PHOTO Studio Management Portal
+            MI BOOTH Studio Management Portal
           </p>
         </div>
 

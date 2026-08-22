@@ -1,5 +1,6 @@
 export type FrameCategory = 
   | 'All'
+  | 'Cute'
   | 'Coquette'
   | 'Pink'
   | 'Vintage'

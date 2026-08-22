@@ -12,6 +12,7 @@ import { ArrowRight } from 'lucide-react';
 
 const CATEGORIES: FrameCategory[] = [
   'All',
+  'Cute',
   'Coquette',
   'Pink',
   'Vintage',

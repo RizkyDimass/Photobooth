@@ -140,7 +140,7 @@ export async function renderFinalPhotoStrip(
   ctx.fillStyle = frame?.textColor || '#542B38';
   ctx.textAlign = 'center';
   ctx.globalAlpha = 0.5;
-  ctx.fillText(`PETITE PHOTO • ${todayStr} • MEMORY NO. ${Math.floor(1000 + Math.random() * 9000)}`, width / 2, height - 20);
+  ctx.fillText(`MI BOOTH • ${todayStr} • MEMORY NO. ${Math.floor(1000 + Math.random() * 9000)}`, width / 2, height - 20);
   ctx.globalAlpha = 1.0;
 
   return canvas.toDataURL('image/png');

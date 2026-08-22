@@ -13,11 +13,11 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-2">
             <BowDecoration size={18} color="#542B38" />
             <span className="font-serif text-xl font-bold tracking-widest text-[#542B38]">
-              PETITE PHOTO
+              MI BOOTH
             </span>
           </div>
           <p className="text-xs text-[#B96F83] font-sans flex items-center gap-1">
-            Made for little moments. <Heart size={12} className="fill-[#D99AAA] text-[#D99AAA]" />
+            Made for cute moments. <Heart size={12} className="fill-[#D99AAA] text-[#D99AAA]" />
           </p>
         </div>
 

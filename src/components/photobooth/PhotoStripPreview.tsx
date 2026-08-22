@@ -104,7 +104,7 @@ export const PhotoStripPreview: React.FC<PhotoStripPreviewProps> = ({
           <div className="flex items-center gap-1">
             <BowDecoration size={12} color="#542B38" />
             <span className="font-serif text-[10px] font-bold text-[#542B38] tracking-widest uppercase">
-              PETITE PHOTO
+              MI BOOTH
             </span>
           </div>
         </div>
