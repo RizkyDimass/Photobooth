@@ -86,7 +86,7 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
       })}
 
       {/* 2. SINGLE PERMANENT VIDEO ELEMENT positioned over activeSlotIndex */}
-      {/* Dynamic Mirror Class: scale-x-[-1] for Mirror ON, scale-x-1 for Mirror OFF */}
+      {/* Explicit transformOrigin & transform for 100% clean mirror / non-mirror flip without layout distortion */}
       <div
         className={`absolute rounded-lg overflow-hidden border-2 border-[#542B38] shadow-md z-10 transition-all duration-300 ${
           cameraState.isStreaming && !cameraState.isDemoMode ? 'block' : 'hidden'
@@ -98,9 +98,11 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
           autoPlay
           playsInline
           muted
-          className={`w-full h-full object-cover transition-transform duration-300 ${
-            isMirrored ? 'scale-x-[-1]' : 'scale-x-1'
-          }`}
+          className="w-full h-full object-cover"
+          style={{
+            transform: isMirrored ? 'scaleX(-1)' : 'scaleX(1)',
+            transformOrigin: 'center center',
+          }}
         />
         <div className="absolute top-1 left-1 bg-[#542B38] text-[#FFF9F5] px-1.5 py-0.5 rounded-full text-[8px] font-sans font-bold tracking-wider uppercase shadow-xs pointer-events-none">
           SNAP 0{safeActiveIndex + 1}

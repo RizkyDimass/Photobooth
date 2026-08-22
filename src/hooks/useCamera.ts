@@ -158,15 +158,14 @@ export function useCamera() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
 
+    ctx.save();
     if (isMirrored) {
       // Flip horizontally to mirror selfie camera capture
       ctx.translate(canvas.width, 0);
       ctx.scale(-1, 1);
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-    } else {
-      // Standard non-mirrored video capture
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
     }
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    ctx.restore();
 
     return canvas.toDataURL('image/png');
   }, [state.isDemoMode, state.isStreaming]);
