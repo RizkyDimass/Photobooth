@@ -133,7 +133,7 @@ export const EditPage: React.FC = () => {
                 }`}
               >
                 <Film size={12} />
-                <span>GIF 🎀</span>
+                <span>VIDEO 🎥</span>
               </button>
 
             </div>

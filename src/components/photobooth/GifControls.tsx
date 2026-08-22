@@ -54,10 +54,10 @@ export const GifControls: React.FC<GifControlsProps> = ({
         <BowDecoration size={20} color="#542B38" />
         <div>
           <h4 className="font-serif text-lg font-bold text-[#542B38]">
-            Make It Move 🎀
+            15s Animated Video / GIF 🎥🎀
           </h4>
           <p className="text-xs text-[#B96F83] font-sans">
-            Turn your 3 little moments into an animated GIF memory.
+            Turn your 3 photo moments into a 15-second animated video memory!
           </p>
         </div>
       </div>

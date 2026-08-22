@@ -167,40 +167,40 @@ export const DownloadPage: React.FC = () => {
 
           </div>
 
-          {/* Card 2: Animated GIF */}
+          {/* Card 2: 15s Animated Video / GIF */}
           <div className="bg-[#FFFFFF] rounded-3xl p-6 border border-[#F4C7D7] shadow-coquette flex flex-col items-center justify-between space-y-6 text-center">
             
             <div className="space-y-1">
               <span className="text-xs font-sans font-semibold text-[#B96F83] uppercase tracking-wider block">
-                Moving Memory
+                Moving Memory • 15 Seconds
               </span>
               <h3 className="font-serif text-2xl font-bold text-[#542B38]">
-                Animated GIF
+                15s Video / GIF 🎥
               </h3>
             </div>
 
-            {/* GIF Preview Render (Real GIF Blob or Live Frame Animation Player) */}
+            {/* GIF / Video Preview Render */}
             <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden border border-[#F4C7D7] bg-[#FFF9F5] flex items-center justify-center shadow-inner my-auto max-w-[280px] relative">
               {session.finalGif ? (
                 <img
                   src={session.finalGif}
-                  alt="Final Photobooth GIF"
+                  alt="Final Photobooth Animated Memory"
                   className="w-full h-full object-cover"
                 />
               ) : validPhotos.length > 0 ? (
                 <div className="relative w-full h-full">
                   <img
                     src={validPhotos[activeFrameIdx] || validPhotos[0]}
-                    alt="Live Animated GIF Player"
+                    alt="Live Animated Video Player"
                     className="w-full h-full object-cover transition-opacity duration-200"
                   />
                   <div className="absolute bottom-2 left-2 bg-[#542B38]/80 text-[#FFF9F5] px-2 py-0.5 rounded-full text-[9px] font-sans flex items-center gap-1">
-                    <Sparkles size={10} /> Live GIF Active
+                    <Sparkles size={10} /> Live 15s Preview
                   </div>
                 </div>
               ) : (
                 <div className="text-xs font-sans text-[#B96F83]">
-                  Rendering GIF...
+                  Rendering 15s Video...
                 </div>
               )}
             </div>
@@ -208,10 +208,10 @@ export const DownloadPage: React.FC = () => {
             <button
               onClick={handleDownloadGif}
               disabled={validPhotos.length === 0}
-              className="w-full py-3.5 px-6 rounded-full bg-[#542B38] hover:bg-[#3D1C27] text-[#FFF9F5] font-serif font-bold text-sm tracking-wider uppercase transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-3.5 px-6 rounded-full bg-[#542B38] hover:bg-[#3D1C27] text-[#FFF9F5] font-serif font-bold text-xs tracking-wider uppercase transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
             >
               <Download size={18} />
-              <span>DOWNLOAD GIF</span>
+              <span>DOWNLOAD 15s VIDEO / GIF 🎥</span>
             </button>
 
           </div>
